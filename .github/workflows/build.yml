@@ -46,7 +46,10 @@ jobs:
           chmod +x gradlew
           ./gradlew :patches:test :patches:buildAndroid --no-daemon --stacktrace
       - name: Check instrumented official DEX with Android tools
-        run: '"$ANDROID_HOME/build-tools/36.0.0/dexdump" -f patches/build/test-results/official-lockscreen-patched.dex > /dev/null'
+        run: |
+          for v in 2.1.0 2.5.0; do
+            "$ANDROID_HOME/build-tools/36.0.0/dexdump" -f "patches/build/test-results/official-$v-patched.dex" > /dev/null
+          done
       - name: Verify and package bundle
         env:
           REPOSITORY: ${{ github.repository }}
